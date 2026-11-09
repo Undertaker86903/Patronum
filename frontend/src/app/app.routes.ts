@@ -1,0 +1,39 @@
+import { Routes } from '@angular/router';
+import { HomeComponent } from './home.component';
+import { BaguetteDeSureauComponent } from './baguette-de-sureau.component';
+import { RetourneurComponent } from './retourneur.component';
+import { CapeComponent } from './components/cape/cape.component';
+import { Hippogriffe } from './articles/hippogriffe';
+import { NiffleurComponent } from './articles/niffleur/niffleur.component';
+import { PhenixComponent } from './phoenix.component';
+import { PoudlardComponent } from './poudlard.component';
+import { CheminTraverse } from './articles/chemin-traverse';
+import { DumbledoreComponent } from './dumbledore.component';
+import { Luna } from './articles/luna';
+import { Liste } from './pages/liste/liste';
+import { RechercheComponent } from './recherche.component';
+import { Login } from './auth/login';
+import { InscriptionComponent } from './auth/inscription.component';
+import { FavorisComponent } from './favoris.component';
+import { Contact } from './contact/contact';
+
+export const routes: Routes = [
+  { path: '', component: HomeComponent },
+  { path: 'baguette-de-sureau', component: BaguetteDeSureauComponent },
+  { path: 'retourneur-de-temps', component: RetourneurComponent },
+  { path: 'cape-invisibilite', component: CapeComponent },
+  { path: 'hippogriffe', component: Hippogriffe },
+  { path: 'niffleur', component: NiffleurComponent },
+  { path: 'phoenix', component: PhenixComponent },
+  { path: 'poudlard', component: PoudlardComponent },
+  { path: 'chemin-de-traverse', component: CheminTraverse },
+  { path: 'albus-dumbledore', component: DumbledoreComponent },
+  { path: 'luna-lovegood', component: Luna },
+  { path: 'categorie/:id', component: Liste },
+  { path: 'recherche', component: RechercheComponent },
+  { path: 'connexion', component: Login },
+  { path: 'inscription', component: InscriptionComponent },
+  { path: 'favoris', component: FavorisComponent },
+  { path: 'contact', component: Contact },
+  // { path: '**', redirectTo: '' }
+];

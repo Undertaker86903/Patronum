@@ -1,0 +1,60 @@
+<div class="w-full bg-[#0b0a1a]/90 border-b border-[#d4a017]/20 fixed top-0 z-50 backdrop-blur" style="height: 72px">
+  <div class="max-w-[1180px] mx-auto px-[22px] flex items-center justify-between h-full">
+    <div class="flex items-center gap-3 cursor-pointer" (click)="router.navigate(['/'])">
+      <img src="assets/logo.png" class="w-[38px] h-[38px]">
+      <h1 class="font-['Cinzel'] text-[24px] text-[#f3e3b5] tracking-[0.14em]">PATRONUM</h1>
+    </div>
+    <div class="hidden md:flex items-center gap-[34px] text-[15px] text-[#cfc8e6]">
+      <div class="hover:text-[#f3d27a] cursor-pointer transition" (click)="router.navigate(['/'])">Accueil</div>
+      <div class="hover:text-[#f3d27a] cursor-pointer transition" (click)="router.navigate(['/categorie', 1])">Objets</div>
+      <div class="hover:text-[#f3d27a] cursor-pointer transition" (click)="router.navigate(['/categorie', 2])">Créatures</div>
+      <div class="hover:text-[#f3d27a] cursor-pointer transition" (click)="router.navigate(['/categorie', 3])">Lieux</div>
+      <div class="hover:text-[#f3d27a] cursor-pointer transition" (click)="router.navigate(['/categorie', 4])">Personnages</div>
+        <div class="hover:text-[#f3d27a] cursor-pointer transition" (click)="router.navigate(['/recherche'])">Recherche</div>
+    </div>
+    <div>
+      <div *ngIf="user" class="flex items-center gap-4 text-[14px]">
+        <div class="text-[#cfc8e6]">Bonjour {{user.username}}</div>
+        <div class="text-[#f3d27a] cursor-pointer hover:underline" (click)="router.navigate(['/favoris'])">Mes favoris</div>
+        <div class="text-[#a69fc2] cursor-pointer hover:text-white" (click)="logout()">Déconnexion</div>
+      </div>
+      <div *ngIf="!user" class="px-[18px] py-[8px] rounded-full border border-[#d4a017]/60 text-[#f3d27a] text-[14px] hover:bg-[#d4a017]/10 cursor-pointer transition" (click)="router.navigate(['/connexion'])">Connexion</div>
+    </div>
+  </div>
+</div>
+
+<div class="pt-[72px] bg-[#0b0a1a] min-h-screen">
+  <div class="max-w-[720px] mx-auto px-[22px] pt-[70px]">
+    <h1 class="font-['Cinzel'] text-[44px] text-[#f8edd0] mb-3">Nous écrire</h1>
+    <div class="text-[#a69fc2] mb-10 text-[17px]">Une question, une idée d'article, une erreur à signaler ? Le hibou part dès que vous cliquez.</div>
+    <div class="carte-contact">
+      <div class="grid md:grid-cols-2 gap-4 mb-4">
+        <input [(ngModel)]="nom" placeholder="Votre nom" class="champ">
+        <input [(ngModel)]="email" placeholder="Votre email" class="champ">
+      </div>
+      <textarea [(ngModel)]="message" rows="7" placeholder="Votre message..." class="champ mb-6"></textarea>
+      <div class="bouton" (click)="envoyer()">Envoyer le hibou 🦉</div>
+      <div *ngIf="envoye" class="mt-5 text-[#7fe0a8]">Message envoyé ! Merci.</div>
+    </div>
+  </div>
+</div>
+
+<div class="bg-[#07061a] border-t border-[#d4a017]/15 mt-[90px]">
+  <div class="max-w-[1180px] mx-auto px-[22px] py-[52px] grid md:grid-cols-3 gap-10 text-[#a69fc2] text-[14px]">
+    <div>
+      <div class="font-['Cinzel'] text-[#f3e3b5] text-[20px] tracking-[0.14em] mb-3">PATRONUM</div>
+      <div class="leading-[1.7]">L'encyclopédie illustrée du monde des sorciers. Objets, créatures, lieux et personnages, racontés avec passion.</div>
+    </div>
+    <div class="flex flex-col gap-2">
+      <div class="text-[#f3e3b5] font-semibold mb-1">Explorer</div>
+      <div class="cursor-pointer hover:text-[#f3d27a]" (click)="router.navigate(['/categorie', 1])">Objets magiques</div>
+      <div class="cursor-pointer hover:text-[#f3d27a]" (click)="router.navigate(['/categorie', 2])">Créatures</div>
+      <div class="cursor-pointer hover:text-[#f3d27a]" (click)="router.navigate(['/contact'])">Nous contacter</div>
+      <a href="/mentions-legales" class="hover:text-[#f3d27a]">Mentions légales</a>
+    </div>
+    <div class="md:text-right">
+      <div>© 2023 Patronum — tous droits réservés</div>
+      <div class="mt-2 text-[12px] text-[#6f6890]">Site de fan, non officiel.</div>
+    </div>
+  </div>
+</div>

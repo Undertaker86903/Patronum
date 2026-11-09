@@ -1,0 +1,27 @@
+.carte-contact {
+  padding: 34px;
+  border-radius: 22px;
+  background: #14122a;
+  border: 1px solid rgba(212, 160, 23, 0.2);
+}
+.champ {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 13px 18px;
+  color: white;
+  outline: none;
+}
+.champ:focus {
+  border-color: #d4a017;
+}
+.bouton {
+  display: inline-block;
+  padding: 14px 30px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d4a017, #f3d27a);
+  color: #1a1305;
+  font-weight: 600;
+  cursor: pointer;
+}

@@ -1,0 +1,69 @@
+name: Défaut d'audit
+description: Signaler un défaut trouvé pendant l'audit de Patronum (étape 2).
+title: "AUD-XX — "
+labels: ["audit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Une issue = un défaut. Remplacez `XX` dans le titre par le numéro du défaut (`AUD-01`, `AUD-02`…) et donnez-lui un titre court et précis.
+        Pensez ensuite à renseigner les champs **Étape**, **Axe** et **Gravité** dans le GitHub Project.
+  - type: dropdown
+    id: axe
+    attributes:
+      label: Axe
+      options:
+        - Architecture et organisation
+        - Qualité du code
+        - Sécurité
+        - Base de données
+        - Front-end et routing
+        - HTML, CSS et accessibilité
+        - Performance et médias
+        - Tests et fiabilité
+    validations:
+      required: true
+  - type: dropdown
+    id: gravite
+    attributes:
+      label: Gravité
+      description: "Critique : faille de sécurité ou perte de données possible. Majeure : fonctionnalité cassée, architecture bloquante, accessibilité gravement compromise. Mineure : lisibilité, maintenance ou performance."
+      options:
+        - Critique
+        - Majeure
+        - Mineure
+    validations:
+      required: true
+  - type: textarea
+    id: localisation
+    attributes:
+      label: Localisation
+      description: Fichier(s) et ligne(s) concernés, avec un lien permanent GitHub vers la ligne (clic sur le numéro de ligne, puis « Copy permalink »), ou la page concernée.
+      placeholder: "backend/src/main/java/com/patronum/UserController.java, lignes 40 à 52"
+    validations:
+      required: true
+  - type: textarea
+    id: preuve
+    attributes:
+      label: Preuve
+      description: Extrait de code, capture d'écran, ou étapes précises pour reproduire le problème.
+      placeholder: |
+        1. Aller sur la page…
+        2. Cliquer sur…
+        3. Constater que…
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Ce que ce défaut provoque ou risque de provoquer (pour l'utilisateur, la sécurité, la maintenance…).
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Correction proposée
+      description: En une ou deux phrases. Ne corrigez rien pendant l'audit !
+    validations:
+      required: true
